@@ -17,12 +17,12 @@ Most tools in the toolbar do one thing. Three of them — Highlight, Obfuscate, 
 | ![Freehand](icons/freehand.png) | Freehand | Draws a freehand line that follows your cursor, like a pen. |
 | ![Arrow](icons/arrow.png) | Arrow | Draws a straight arrow pointing from where you start dragging to where you release. |
 | ![Text](icons/text.png) | Text | Adds an editable text box. |
-| ![Speech Bubble](icons/speech_bubble.png) | Speech Bubble | A text box with a pointer tail aimed wherever you drag to — a comic-style callout. |
+| ![Speech Bubble](icons/speech_bubble.png) | Speech Bubble | A textbox inside a speech bubble — like in comics. The tail begins where you start dragging. |
 | ![Step Label](icons/step_label.png) | Step Label | Drops a numbered circle, auto-incrementing each time you add another — for labeling steps in a sequence. |
 | ![Emoji](icons/emoji.png) | Emoji | Inserts an emoji as an editable, resizable shape — double-click it and use your system's emoji picker/keyboard to change which one. |
-| ![Highlight](icons/highlight_text.png) | Highlight (H) | One button, four sub-modes — see below. |
-| ![Obfuscate](icons/obfuscate_solid_fill.png) | Obfuscate (O) | One button, four sub-modes — see below. |
-| ![Crop](icons/crop_default.png) | Crop (C) | One button, three sub-modes — see below. |
+| ![Highlight](icons/highlight_group.png) | Highlight (H) | One button, four sub-modes — see below. |
+| ![Obfuscate](icons/obfuscate_group.png) | Obfuscate (O) | One button, four sub-modes — see below. |
+| ![Crop](icons/crop_group.png) | Crop (C) | One button, three sub-modes — see below. |
 | ![Resize](icons/resize.png) | Resize (Z) | A whole-image effect, not a drawn shape — resizes the entire canvas. |
 
 ### Highlight (H)
