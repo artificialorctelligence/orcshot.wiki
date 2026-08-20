@@ -6,25 +6,44 @@ Welcome to the Orcshot wiki — supplementary reference material linked from the
 
 Most tools in the toolbar do one thing. Three of them — Highlight, Obfuscate, and Crop — are actually a family of related sub-modes sharing one toolbar button and shortcut key; whichever sub-mode you used most recently is what pressing the button (or its key) brings back. Switch between a tool's sub-modes using the dropdown next to its style panel.
 
+### Every tool, at a glance
+
+| | Tool | What it does |
+|---|---|---|
+| ![Select](icons/select.png) | Select | Click a shape to select it, drag to move it, or drag on empty canvas to rubber-band select multiple shapes at once. |
+| ![Rectangle](icons/rectangle.png) | Rectangle | Draws a rectangle (hold Shift for a square). |
+| ![Ellipse](icons/ellipse.png) | Ellipse | Draws an ellipse (hold Shift for a circle). |
+| ![Line](icons/line.png) | Line | Draws a straight line. |
+| ![Freehand](icons/freehand.png) | Freehand | Draws a freehand line that follows your cursor, like a pen. |
+| ![Arrow](icons/arrow.png) | Arrow | Draws a straight arrow pointing from where you start dragging to where you release. |
+| ![Text](icons/text.png) | Text | Adds an editable text box. |
+| ![Speech Bubble](icons/speech_bubble.png) | Speech Bubble | A text box with a pointer tail aimed wherever you drag to — a comic-style callout. |
+| ![Step Label](icons/step_label.png) | Step Label | Drops a numbered circle, auto-incrementing each time you add another — for labeling steps in a sequence. |
+| ![Emoji](icons/emoji.png) | Emoji | Inserts an emoji as an editable, resizable shape — double-click it and use your system's emoji picker/keyboard to change which one. |
+| ![Highlight](icons/highlight_text.png) | Highlight (H) | One button, four sub-modes — see below. |
+| ![Obfuscate](icons/obfuscate_solid_fill.png) | Obfuscate (O) | One button, four sub-modes — see below. |
+| ![Crop](icons/crop_default.png) | Crop (C) | One button, three sub-modes — see below. |
+| ![Resize](icons/resize.png) | Resize (Z) | A whole-image effect, not a drawn shape — resizes the entire canvas. |
+
 ### Highlight (H)
 
-| Mode | What it does |
-|---|---|
-| Highlight | Draws a solid highlighter-marker color over the selected area, like a highlighter pen — leaves the rest of the image untouched. |
-| Spotlight Focus | The opposite direction: brightens and blurs everything *outside* the selection, drawing attention to what's inside by dimming everything else. |
-| Spotlight Colorize | Same "outside" direction as Spotlight Focus, but desaturates everything outside the selection to grayscale instead. |
-| Magnification | Zooms in on the selected area in place, like a magnifying glass. |
+| | Mode | What it does |
+|---|---|---|
+| ![Highlight](icons/highlight_text.png) | Highlight | Draws a solid highlighter-marker color over the selected area, like a highlighter pen — leaves the rest of the image untouched. |
+| ![Spotlight Focus](icons/highlight_area.png) | Spotlight Focus | The opposite direction: brightens and blurs everything *outside* the selection, drawing attention to what's inside by dimming everything else. |
+| ![Spotlight Colorize](icons/highlight_grayscale.png) | Spotlight Colorize | Same "outside" direction as Spotlight Focus, but desaturates everything outside the selection to grayscale instead. |
+| ![Magnification](icons/highlight_magnify.png) | Magnification | Zooms in on the selected area in place, like a magnifying glass. |
 
 ### Obfuscate (O)
 
 Redacts/hides the selected area. Listed here from most to least secure, matching the dropdown's own order:
 
-| Mode | What it does | Security |
-|---|---|---|
-| Solid Fill | Completely replaces the area with a solid color (optionally with preset label text, e.g. "REDACTED"). Nothing about the original content can be recovered. | **Most secure** — recommended for anything sensitive |
-| Color Scramble | Replaces the area with synthetic noise matched to its overall color. Resists known reconstruction attacks (e.g. Depix), though a dominant hue may still be inferable. | Moderately secure |
-| Pixelize | The classic "pixelate" mosaic effect. | **Not secure** — reconstructable with publicly available tools (Depix, unredacter), even with this app's own noise hardening |
-| Blur | Gaussian blur. | **Not secure** — reconstructable with publicly available tools |
+| | Mode | What it does | Security |
+|---|---|---|---|
+| ![Solid Fill](icons/obfuscate_solid_fill.png) | Solid Fill | Completely replaces the area with a solid color (optionally with preset label text, e.g. "REDACTED"). Nothing about the original content can be recovered. | **Most secure** — recommended for anything sensitive |
+| ![Color Scramble](icons/obfuscate_scramble.png) | Color Scramble | Replaces the area with synthetic noise matched to its overall color. Resists known reconstruction attacks (e.g. Depix), though a dominant hue may still be inferable. | Moderately secure |
+| ![Pixelize](icons/obfuscate_pixelize.png) | Pixelize | The classic "pixelate" mosaic effect. | **Not secure** — reconstructable with publicly available tools (Depix, unredacter), even with this app's own noise hardening |
+| ![Blur](icons/obfuscate_blur.png) | Blur | Gaussian blur. | **Not secure** — reconstructable with publicly available tools |
 
 Pixelize and Blur are cosmetic, not real redaction — don't use them for anything you actually need to keep private. Solid Fill is the recommended choice whenever the content matters.
 
@@ -32,15 +51,11 @@ Pixelize and Blur are cosmetic, not real redaction — don't use them for anythi
 
 Unlike Highlight/Obfuscate, Crop is a whole-image transform, not a drawn shape — it changes the canvas itself.
 
-| Mode | What it does |
-|---|---|
-| Default | Keeps only the pixels inside your selection, discarding everything outside it — the usual "crop to this rectangle" behavior. |
-| Vertical | Removes a full-height vertical band and splices the remaining left/right halves back together — useful for cutting an unwanted column out of the middle of an image without touching its edges. |
-| Horizontal | Same idea, but removes a full-width horizontal band instead. |
-
-### Everything else
-
-The remaining toolbar tools are single-purpose, with no sub-modes to choose between: Select, Rectangle, Ellipse, Line, Freehand, Arrow, Text, Speech Bubble, Step Label, Emoji, and Resize (a whole-image effect, not a drawing tool).
+| | Mode | What it does |
+|---|---|---|
+| ![Default](icons/crop_default.png) | Default | Keeps only the pixels inside your selection, discarding everything outside it — the usual "crop to this rectangle" behavior. |
+| ![Vertical](icons/crop_vertical.png) | Vertical | Removes a full-height vertical band and splices the remaining left/right halves back together — useful for cutting an unwanted column out of the middle of an image without touching its edges. |
+| ![Horizontal](icons/crop_horizontal.png) | Horizontal | Same idea, but removes a full-width horizontal band instead. |
 
 ## Why does the Wayland tray icon only have one click action?
 
