@@ -1,1 +1,51 @@
-Welcome to the orcshot wiki!
+# Home
+
+Welcome to the Orcshot wiki — supplementary reference material linked from the app's own Help dialog (Edit menu → Help).
+
+## Tools and their sub-modes
+
+Most tools in the toolbar do one thing. Three of them — Highlight, Obfuscate, and Crop — are actually a family of related sub-modes sharing one toolbar button and shortcut key; whichever sub-mode you used most recently is what pressing the button (or its key) brings back. Switch between a tool's sub-modes using the dropdown next to its style panel.
+
+### Highlight (H)
+
+| Mode | What it does |
+|---|---|
+| Highlight | Draws a solid highlighter-marker color over the selected area, like a highlighter pen — leaves the rest of the image untouched. |
+| Spotlight Focus | The opposite direction: brightens and blurs everything *outside* the selection, drawing attention to what's inside by dimming everything else. |
+| Spotlight Colorize | Same "outside" direction as Spotlight Focus, but desaturates everything outside the selection to grayscale instead. |
+| Magnification | Zooms in on the selected area in place, like a magnifying glass. |
+
+### Obfuscate (O)
+
+Redacts/hides the selected area. Listed here from most to least secure, matching the dropdown's own order:
+
+| Mode | What it does | Security |
+|---|---|---|
+| Solid Fill | Completely replaces the area with a solid color (optionally with preset label text, e.g. "REDACTED"). Nothing about the original content can be recovered. | **Most secure** — recommended for anything sensitive |
+| Color Scramble | Replaces the area with synthetic noise matched to its overall color. Resists known reconstruction attacks (e.g. Depix), though a dominant hue may still be inferable. | Moderately secure |
+| Pixelize | The classic "pixelate" mosaic effect. | **Not secure** — reconstructable with publicly available tools (Depix, unredacter), even with this app's own noise hardening |
+| Blur | Gaussian blur. | **Not secure** — reconstructable with publicly available tools |
+
+Pixelize and Blur are cosmetic, not real redaction — don't use them for anything you actually need to keep private. Solid Fill is the recommended choice whenever the content matters.
+
+### Crop (C)
+
+Unlike Highlight/Obfuscate, Crop is a whole-image transform, not a drawn shape — it changes the canvas itself.
+
+| Mode | What it does |
+|---|---|
+| Default | Keeps only the pixels inside your selection, discarding everything outside it — the usual "crop to this rectangle" behavior. |
+| Vertical | Removes a full-height vertical band and splices the remaining left/right halves back together — useful for cutting an unwanted column out of the middle of an image without touching its edges. |
+| Horizontal | Same idea, but removes a full-width horizontal band instead. |
+
+### Everything else
+
+The remaining toolbar tools are single-purpose, with no sub-modes to choose between: Select, Rectangle, Ellipse, Line, Freehand, Arrow, Text, Speech Bubble, Step Label, Emoji, and Resize (a whole-image effect, not a drawing tool).
+
+## Why does the Wayland tray icon only have one click action?
+
+On X11, Orcshot's tray icon supports separate left-click and right-click behavior: left-click starts a region capture immediately, right-click opens the full menu.
+
+On Wayland, the tray icon uses a different underlying implementation with a real, well-known upstream limitation: once a menu is attached to the icon, every click — left or right — opens that same menu. There's no way to wire up a separate "click does X, right-click does Y" split the way X11 allows. This is documented upstream: [launchpad.net/bugs/1910521](https://bugs.launchpad.net/bugs/1910521).
+
+This isn't a bug in Orcshot, and it isn't something fixable from this app's own code — it's a platform limitation of the tray-icon protocol itself on Wayland. If you want single-click region capture there, use the global hotkey instead (configurable in Preferences), which behaves the same way regardless of desktop environment.
