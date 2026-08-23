@@ -57,6 +57,31 @@ Unlike Highlight/Obfuscate, Crop is a whole-image transform, not a drawn shape �
 | ![Vertical](icons/crop_vertical.png) | Vertical | Removes a full-height vertical band and splices the remaining left/right halves back together — useful for cutting an unwanted column out of the middle of an image without touching its edges. |
 | ![Horizontal](icons/crop_horizontal.png) | Horizontal | Same idea, but removes a full-width horizontal band instead. |
 
+## Destinations
+
+After every capture, Orcshot shows a picker of what to do with it. Five destinations are always built in:
+
+| Destination | What it does |
+|---|---|
+| Copy to Clipboard | Copies the image to the system clipboard. |
+| Save | Silently saves to your configured screenshot folder (Preferences) with a timestamped filename. |
+| Save As... | Opens a file chooser to save wherever you like. |
+| Edit | Opens the image in Orcshot's own editor. |
+| Print | Sends the image to a printer. |
+
+You can also add your own **External Commands** — any program that should run against the captured image, e.g. an external editor, an optimizer, or an upload script. Manage these from Preferences → Destinations, which is split into two lists: **Default** (the five built-ins above, each with a checkbox to hide it from the picker) and **External** (your own commands, with Add/Edit/Delete).
+
+### Adding an External Command
+
+Clicking Add offers two modes:
+
+- **Find App** searches your installed Snap, Flatpak, and natively-installed applications and fills in the command for you — pick a result, review the pre-filled fields, and save. This is the easiest way to add something like GIMP, Krita, or an image optimizer that's already on your system.
+- **Add Command** is the plain form, for anything Find App won't cover — a script, or a program not discovered by the search (enter the command and, if needed, arguments; `{0}` in Arguments is replaced with the captured image's file path).
+
+### Auto-detected apps
+
+The first time Orcshot ever runs, it checks for LibreOffice, OpenOffice, Krita, and GIMP (via the same detection Find App search uses — native install, Snap, or Flatpak, whichever is newest if more than one is present) and adds any it finds as External Command destinations automatically, so they're available out of the box with no setup. This only happens once; deleting one of these afterward won't bring it back, and it never overwrites a command you've already added yourself under the same name.
+
 ## Why does the Wayland tray icon only have one click action?
 
 On X11, Orcshot's tray icon supports separate left-click and right-click behavior: left-click starts a region capture immediately, right-click opens the full menu.
