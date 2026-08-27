@@ -2,6 +2,20 @@
 
 Welcome to the Orcshot wiki — supplementary reference material linked from the app's own Help dialog (Edit menu → Help).
 
+## Capturing a screenshot
+
+Orcshot captures via the tray icon's menu or global keyboard shortcuts — configurable in Preferences → General → Configure Hotkeys, and offered automatically the first time you launch Orcshot (Cinnamon only sets the shortcuts up for you; other desktops need to bind them manually in their own keyboard settings).
+
+| Mode | Default shortcut | What it does |
+|---|---|---|
+| Capture Region | <kbd>Print</kbd> | Drag to select a rectangular area of the screen. |
+| Capture Full Screen | <kbd>Ctrl</kbd>+<kbd>Print</kbd> | Captures everything, all monitors. |
+| Capture Active Window | <kbd>Alt</kbd>+<kbd>Print</kbd> | Captures whichever window currently has focus. |
+| Capture Window... | *(no default shortcut)* | Pick a specific window interactively, even one that isn't focused. |
+| Repeat Last Region | <kbd>Shift</kbd>+<kbd>Print</kbd> | Re-captures the exact same screen area as your last Capture Region, without reselecting it. |
+
+Every capture opens the [Destinations](#destinations) picker afterward — there's no mode that skips straight to one destination automatically.
+
 ## Tools and their sub-modes
 
 Most tools in the toolbar do one thing. Three of them — Highlight, Obfuscate, and Crop — are actually a family of related sub-modes sharing one toolbar button and shortcut key; whichever sub-mode you used most recently is what pressing the button (or its key) brings back. Switch between a tool's sub-modes using the dropdown next to its style panel.
@@ -20,14 +34,16 @@ Most tools in the toolbar do one thing. Three of them — Highlight, Obfuscate, 
 | ![Speech Bubble](icons/speech_bubble.png) | Speech Bubble | A textbox inside a speech bubble — like in comics. The tail begins where you start dragging. |
 | ![Step Label](icons/step_label.png) | Step Label | Drops a numbered circle, auto-incrementing each time you add another — for labeling steps in a sequence. |
 | ![Emoji](icons/emoji.png) | Emoji | Inserts an emoji as an editable, resizable shape — double-click it and use your system's emoji picker/keyboard to change which one. |
-| ![Highlight](icons/highlight_group.png) | Highlight (H) | One button, four sub-modes — see below. |
-| ![Obfuscate](icons/obfuscate_group.png) | Obfuscate (O) | One button, four sub-modes — see below. |
-| ![Crop](icons/crop_group.png) | Crop (C) | One button, three sub-modes — see below. |
+| ![Highlight](icons/highlight_group.png) | Highlight (H) | One button, four sub-modes — [see below](#highlight-h). |
+| ![Obfuscate](icons/obfuscate_group.png) | Obfuscate (O) | One button, four sub-modes — [see below](#obfuscate-o). |
+| ![Crop](icons/crop_group.png) | Crop (C) | One button, three sub-modes — [see below](#crop-c). |
 | ![Resize](icons/resize.png) | Resize (Z) | A whole-image effect, not a drawn shape — resizes the entire canvas. |
 
-### Highlight (H)
+### ![Highlight](icons/highlight_group.png) Highlight (H)
 
 The mode dropdown next to the style panel picks between these by name only - there's no separate icon per mode, just the one Highlight button shown above.
+
+#### Sub-modes
 
 | Mode | What it does |
 |---|---|
@@ -36,9 +52,13 @@ The mode dropdown next to the style panel picks between these by name only - the
 | Spotlight Colorize | Same "outside" direction as Spotlight Focus, but desaturates everything outside the selection to grayscale instead. |
 | Magnification | Zooms in on the selected area in place, like a magnifying glass. |
 
-### Obfuscate (O)
+### ![Obfuscate](icons/obfuscate_group.png) Obfuscate (O)
 
-Redacts/hides the selected area. Listed here from most to least secure, matching the dropdown's own order (again, mode names only - no per-mode icon):
+Redacts/hides the selected area. Same as Highlight above, the mode dropdown shows names only, no per-mode icon.
+
+#### Sub-modes
+
+Listed here from most to least secure, matching the dropdown's own order:
 
 | Mode | What it does | Security |
 |---|---|---|
@@ -49,9 +69,11 @@ Redacts/hides the selected area. Listed here from most to least secure, matching
 
 Pixelize and Blur are cosmetic, not real redaction — don't use them for anything you actually need to keep private. Solid Fill is the recommended choice whenever the content matters.
 
-### Crop (C)
+### ![Crop](icons/crop_group.png) Crop (C)
 
 Unlike Highlight/Obfuscate, Crop is a whole-image transform, not a drawn shape — it changes the canvas itself. Same as above, the mode dropdown shows names only, no per-mode icon.
+
+#### Sub-modes
 
 | Mode | What it does |
 |---|---|
@@ -68,7 +90,7 @@ After every capture, Orcshot shows a picker of what to do with it. Five destinat
 | Copy to Clipboard | Copies the image to the system clipboard. |
 | Save | Silently saves to your configured screenshot folder (Preferences) with a timestamped filename. |
 | Save As... | Opens a file chooser to save wherever you like. |
-| Edit | Opens the image in Orcshot's own editor. |
+| Edit... | Opens the image in Orcshot's own editor. |
 | Print | Sends the image to a printer. |
 
 You can also add your own **External Commands** — any program that should run against the captured image, e.g. an external editor, an optimizer, or an upload script. Manage these from Preferences → Destinations, which is split into two lists: **Default** (the five built-ins above, each with a checkbox to hide it from the picker) and **External** (your own commands, with Add/Edit/Delete).
@@ -83,6 +105,20 @@ Clicking Add offers two modes:
 ### Auto-detected apps
 
 The first time Orcshot ever runs, it checks for LibreOffice, OpenOffice, Krita, and GIMP (via the same detection Find App search uses — native install, Snap, or Flatpak, whichever is newest if more than one is present) and adds any it finds as External Command destinations automatically, so they're available out of the box with no setup. This only happens once; deleting one of these afterward won't bring it back, and it never overwrites a command you've already added yourself under the same name.
+
+## Preferences
+
+Reachable from the tray icon's own menu or the editor's Edit menu, split into five tabs:
+
+- **General** — Language (see [Language](#language) below), icon size, launching Orcshot on startup, which external image editor to use, whether the editor asks to save before closing, hotkey configuration, and how often (if at all) Orcshot checks for updates in the background.
+- **Capture** — whether the mouse cursor is included in captures, the magnifier shown while selecting a region, and the camera sound/notification played after a capture.
+- **Output** — filename pattern (a mix of Greenshot-style `${...}` placeholders and strftime `%` codes — click the `?` button next to the field for the full list), the file counter, primary save format, whether the file path is copied to the clipboard after saving, save location, and JPEG/color-reduction quality settings.
+- **Destinations** — see [Destinations](#destinations) above.
+- **Printer** — page layout (shrink/enlarge/rotate/center to fit, footer date/time), and color mode (full color, forced grayscale, or forced black/white).
+
+## Saving and reopening your work
+
+Saving as `.orcshot` keeps every shape you've drawn as its own editable layer, not a flattened image — reopening it (File → Open, or double-clicking the file in your file manager) picks up right where you left off. Saving as PNG/JPEG/etc. instead flattens everything into a plain image with no further editing possible.
 
 ## Language
 
