@@ -27,35 +27,37 @@ Most tools in the toolbar do one thing. Three of them — Highlight, Obfuscate, 
 
 ### Highlight (H)
 
-| | Mode | What it does |
-|---|---|---|
-| ![Highlight](icons/highlight_text.png) | Highlight | Draws a solid highlighter-marker color over the selected area, like a highlighter pen — leaves the rest of the image untouched. |
-| ![Spotlight Focus](icons/highlight_area.png) | Spotlight Focus | The opposite direction: brightens and blurs everything *outside* the selection, drawing attention to what's inside by dimming everything else. |
-| ![Spotlight Colorize](icons/highlight_grayscale.png) | Spotlight Colorize | Same "outside" direction as Spotlight Focus, but desaturates everything outside the selection to grayscale instead. |
-| ![Magnification](icons/highlight_magnify.png) | Magnification | Zooms in on the selected area in place, like a magnifying glass. |
+The mode dropdown next to the style panel picks between these by name only - there's no separate icon per mode, just the one Highlight button shown above.
+
+| Mode | What it does |
+|---|---|
+| Highlight | Draws a solid highlighter-marker color over the selected area, like a highlighter pen — leaves the rest of the image untouched. |
+| Spotlight Focus | The opposite direction: brightens and blurs everything *outside* the selection, drawing attention to what's inside by dimming everything else. |
+| Spotlight Colorize | Same "outside" direction as Spotlight Focus, but desaturates everything outside the selection to grayscale instead. |
+| Magnification | Zooms in on the selected area in place, like a magnifying glass. |
 
 ### Obfuscate (O)
 
-Redacts/hides the selected area. Listed here from most to least secure, matching the dropdown's own order:
+Redacts/hides the selected area. Listed here from most to least secure, matching the dropdown's own order (again, mode names only - no per-mode icon):
 
-| | Mode | What it does | Security |
-|---|---|---|---|
-| ![Solid Fill](icons/obfuscate_solid_fill.png) | Solid Fill | Completely replaces the area with a solid color (optionally with preset label text, e.g. "REDACTED"). Nothing about the original content can be recovered. | **Most secure** — recommended for anything sensitive |
-| ![Color Scramble](icons/obfuscate_scramble.png) | Color Scramble | Replaces the area with synthetic noise matched to its overall color. Resists known reconstruction attacks (e.g. Depix), though a dominant hue may still be inferable. | Moderately secure |
-| ![Pixelize](icons/obfuscate_pixelize.png) | Pixelize | The classic "pixelate" mosaic effect. | **Not secure** — reconstructable with publicly available tools (Depix, unredacter), even with this app's own noise hardening |
-| ![Blur](icons/obfuscate_blur.png) | Blur | Gaussian blur. | **Not secure** — reconstructable with publicly available tools |
+| Mode | What it does | Security |
+|---|---|---|
+| Solid Fill | Completely replaces the area with a solid color (optionally with preset label text, e.g. "REDACTED"). Nothing about the original content can be recovered. | **Most secure** — recommended for anything sensitive |
+| Color Scramble | Replaces the area with synthetic noise matched to its overall color. Resists known reconstruction attacks (e.g. Depix), though a dominant hue may still be inferable. | Moderately secure |
+| Pixelize | The classic "pixelate" mosaic effect. | **Not secure** — reconstructable with publicly available tools (Depix, unredacter), even with this app's own noise hardening |
+| Blur | Gaussian blur. | **Not secure** — reconstructable with publicly available tools |
 
 Pixelize and Blur are cosmetic, not real redaction — don't use them for anything you actually need to keep private. Solid Fill is the recommended choice whenever the content matters.
 
 ### Crop (C)
 
-Unlike Highlight/Obfuscate, Crop is a whole-image transform, not a drawn shape — it changes the canvas itself.
+Unlike Highlight/Obfuscate, Crop is a whole-image transform, not a drawn shape — it changes the canvas itself. Same as above, the mode dropdown shows names only, no per-mode icon.
 
-| | Mode | What it does |
-|---|---|---|
-| ![Default](icons/crop_default.png) | Default | Keeps only the pixels inside your selection, discarding everything outside it — the usual "crop to this rectangle" behavior. |
-| ![Vertical](icons/crop_vertical.png) | Vertical | Removes a full-height vertical band and splices the remaining left/right halves back together — useful for cutting an unwanted column out of the middle of an image without touching its edges. |
-| ![Horizontal](icons/crop_horizontal.png) | Horizontal | Same idea, but removes a full-width horizontal band instead. |
+| Mode | What it does |
+|---|---|
+| Default | Keeps only the pixels inside your selection, discarding everything outside it — the usual "crop to this rectangle" behavior. |
+| Vertical | Removes a full-height vertical band and splices the remaining left/right halves back together — useful for cutting an unwanted column out of the middle of an image without touching its edges. |
+| Horizontal | Same idea, but removes a full-width horizontal band instead. |
 
 ## Destinations
 
@@ -81,6 +83,14 @@ Clicking Add offers two modes:
 ### Auto-detected apps
 
 The first time Orcshot ever runs, it checks for LibreOffice, OpenOffice, Krita, and GIMP (via the same detection Find App search uses — native install, Snap, or Flatpak, whichever is newest if more than one is present) and adds any it finds as External Command destinations automatically, so they're available out of the box with no setup. This only happens once; deleting one of these afterward won't bring it back, and it never overwrites a command you've already added yourself under the same name.
+
+## Language
+
+Orcshot is available in English, Spanish, French, German, Ukrainian, Hindi, Japanese, and Chinese. By default it follows your system's own language setting - no configuration needed.
+
+To use a different language than your system default (or to force English on a non-English system), pick one explicitly from Preferences → General → Language. Orcshot will prompt you to restart to apply it. On Wayland, the tray icon's own menu is translated too, following that same Preferences choice, independent of your system's language.
+
+Want to fix a translation or add a new language? See [TRANSLATING.md](https://github.com/artificialorctelligence/orcshot/blob/main/TRANSLATING.md) in the repo — no programming or source code required.
 
 ## Why does the Wayland tray icon only have one click action?
 
