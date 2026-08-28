@@ -1,3 +1,5 @@
+**English** | [Español](Home.es) | [Français](Home.fr) | [Deutsch](Home.de) | [Українська](Home.uk) | [हिन्दी](Home.hi) | [日本語](Home.ja) | [中文](Home.zh)
+
 # Home
 
 Welcome to the Orcshot wiki — supplementary reference material linked from the app's own Help dialog (Edit menu → Help).
@@ -39,6 +41,7 @@ Most tools in the toolbar do one thing. Three of them — Highlight, Obfuscate, 
 | ![Crop](icons/crop_group.png) | Crop (C) | One button, three sub-modes — [see below](#crop-c). |
 | ![Resize](icons/resize.png) | Resize (Z) | A whole-image effect, not a drawn shape — resizes the entire canvas. |
 
+<a id="highlight-h"></a>
 ### ![Highlight](icons/highlight_group.png) Highlight (H)
 
 The mode dropdown next to the style panel picks between these by name only - there's no separate icon per mode, just the one Highlight button shown above.
@@ -52,6 +55,7 @@ The mode dropdown next to the style panel picks between these by name only - the
 | Spotlight Colorize | Same "outside" direction as Spotlight Focus, but desaturates everything outside the selection to grayscale instead. |
 | Magnification | Zooms in on the selected area in place, like a magnifying glass. |
 
+<a id="obfuscate-o"></a>
 ### ![Obfuscate](icons/obfuscate_group.png) Obfuscate (O)
 
 Redacts/hides the selected area. Same as Highlight above, the mode dropdown shows names only, no per-mode icon.
@@ -69,6 +73,7 @@ Listed here from most to least secure, matching the dropdown's own order:
 
 Pixelize and Blur are cosmetic, not real redaction — don't use them for anything you actually need to keep private. Solid Fill is the recommended choice whenever the content matters.
 
+<a id="crop-c"></a>
 ### ![Crop](icons/crop_group.png) Crop (C)
 
 Unlike Highlight/Obfuscate, Crop is a whole-image transform, not a drawn shape — it changes the canvas itself. Same as above, the mode dropdown shows names only, no per-mode icon.
@@ -91,6 +96,7 @@ Reachable from the tray icon's own menu or the editor's Edit menu, split into fi
 - **Destinations** — see below.
 - **Printer** — page layout (shrink/enlarge/rotate/center to fit, footer date/time), and color mode (full color, forced grayscale, or forced black/white).
 
+<a id="destinations"></a>
 ### Destinations
 
 After every capture, Orcshot shows a picker of what to do with it. Five destinations are always built in:
@@ -120,6 +126,7 @@ The first time Orcshot ever runs, it checks for LibreOffice, OpenOffice, Krita, 
 
 Saving as `.orcshot` keeps every shape you've drawn as its own editable layer, not a flattened image — reopening it (File → Open, or double-clicking the file in your file manager) picks up right where you left off. Saving as PNG/JPEG/etc. instead flattens everything into a plain image with no further editing possible.
 
+<a id="language"></a>
 ## Language
 
 Orcshot is available in English, Spanish, French, German, Ukrainian, Hindi, Japanese, and Chinese. By default it follows your system's own language setting - no configuration needed.
