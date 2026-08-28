@@ -14,7 +14,7 @@ Orcshot captures via the tray icon's menu or global keyboard shortcuts — confi
 | Capture Window... | *(no default shortcut)* | Pick a specific window interactively, even one that isn't focused. |
 | Repeat Last Region | <kbd>Shift</kbd>+<kbd>Print</kbd> | Re-captures the exact same screen area as your last Capture Region, without reselecting it. |
 
-Every capture opens the [Destinations](#destinations) picker afterward — there's no mode that skips straight to one destination automatically.
+Every capture opens the destination picker (described [below](#destinations)) afterward — there's no mode that skips straight to one destination automatically.
 
 ## Tools and their sub-modes
 
@@ -81,7 +81,17 @@ Unlike Highlight/Obfuscate, Crop is a whole-image transform, not a drawn shape �
 | Vertical | Removes a full-height vertical band and splices the remaining left/right halves back together — useful for cutting an unwanted column out of the middle of an image without touching its edges. |
 | Horizontal | Same idea, but removes a full-width horizontal band instead. |
 
-## Destinations
+## Preferences
+
+Reachable from the tray icon's own menu or the editor's Edit menu, split into five tabs:
+
+- **General** — Language (see [Language](#language) below), icon size, launching Orcshot on startup, which external image editor to use, whether the editor asks to save before closing, hotkey configuration, and how often (if at all) Orcshot checks for updates in the background.
+- **Capture** — whether the mouse cursor is included in captures, the magnifier shown while selecting a region, and the camera sound/notification played after a capture.
+- **Output** — filename pattern (a mix of Greenshot-style `${...}` placeholders and strftime `%` codes — click the `?` button next to the field for the full list), the file counter, primary save format, whether the file path is copied to the clipboard after saving, save location, and JPEG/color-reduction quality settings.
+- **Destinations** — see below.
+- **Printer** — page layout (shrink/enlarge/rotate/center to fit, footer date/time), and color mode (full color, forced grayscale, or forced black/white).
+
+### Destinations
 
 After every capture, Orcshot shows a picker of what to do with it. Five destinations are always built in:
 
@@ -95,26 +105,16 @@ After every capture, Orcshot shows a picker of what to do with it. Five destinat
 
 You can also add your own **External Commands** — any program that should run against the captured image, e.g. an external editor, an optimizer, or an upload script. Manage these from Preferences → Destinations, which is split into two lists: **Default** (the five built-ins above, each with a checkbox to hide it from the picker) and **External** (your own commands, with Add/Edit/Delete).
 
-### Adding an External Command
+#### Adding an External Command
 
 Clicking Add offers two modes:
 
 - **Find App** searches your installed Snap, Flatpak, and natively-installed applications and fills in the command for you — pick a result, review the pre-filled fields, and save. This is the easiest way to add something like GIMP, Krita, or an image optimizer that's already on your system.
 - **Add Command** is the plain form, for anything Find App won't cover — a script, or a program not discovered by the search (enter the command and, if needed, arguments; `{0}` in Arguments is replaced with the captured image's file path).
 
-### Auto-detected apps
+#### Auto-detected apps
 
 The first time Orcshot ever runs, it checks for LibreOffice, OpenOffice, Krita, and GIMP (via the same detection Find App search uses — native install, Snap, or Flatpak, whichever is newest if more than one is present) and adds any it finds as External Command destinations automatically, so they're available out of the box with no setup. This only happens once; deleting one of these afterward won't bring it back, and it never overwrites a command you've already added yourself under the same name.
-
-## Preferences
-
-Reachable from the tray icon's own menu or the editor's Edit menu, split into five tabs:
-
-- **General** — Language (see [Language](#language) below), icon size, launching Orcshot on startup, which external image editor to use, whether the editor asks to save before closing, hotkey configuration, and how often (if at all) Orcshot checks for updates in the background.
-- **Capture** — whether the mouse cursor is included in captures, the magnifier shown while selecting a region, and the camera sound/notification played after a capture.
-- **Output** — filename pattern (a mix of Greenshot-style `${...}` placeholders and strftime `%` codes — click the `?` button next to the field for the full list), the file counter, primary save format, whether the file path is copied to the clipboard after saving, save location, and JPEG/color-reduction quality settings.
-- **Destinations** — see [Destinations](#destinations) above.
-- **Printer** — page layout (shrink/enlarge/rotate/center to fit, footer date/time), and color mode (full color, forced grayscale, or forced black/white).
 
 ## Saving and reopening your work
 
