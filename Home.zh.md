@@ -4,6 +4,18 @@
 
 欢迎来到 Orcshot 维基——这里是应用自身的帮助对话框（编辑菜单 → 帮助）所链接的补充参考资料。
 
+## 安装
+
+**通过 PPA**（Ubuntu 24.04 LTS、Ubuntu 26.04 LTS，以及 Linux Mint 等基于 Ubuntu 的发行版）：
+
+```
+sudo add-apt-repository ppa:artificialorctelligence/orcshot
+sudo apt update
+sudo apt install orcshot
+```
+
+如需从源代码构建，请参阅[主 README](https://github.com/artificialorctelligence/orcshot#installing)。
+
 ## 进行截图
 
 Orcshot 可以通过托盘图标的菜单或全局键盘快捷键进行截图——快捷键可在“首选项 → 常规 → 配置快捷键…”中配置，并且会在您首次启动 Orcshot 时自动提示设置（只有 Cinnamon 会替您把快捷键配置好；其他桌面环境需要您在各自的键盘设置中手动绑定）。

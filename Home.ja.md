@@ -4,6 +4,18 @@
 
 Orcshot wiki へようこそ。ここは、アプリ自身のヘルプダイアログ（「編集」メニュー →「ヘルプ」）からリンクされている補足的なリファレンス資料です。
 
+## インストール
+
+**PPA から**(Ubuntu 24.04 LTS、Ubuntu 26.04 LTS、および Linux Mint など Ubuntu ベースのディストリビューション向け):
+
+```
+sudo add-apt-repository ppa:artificialorctelligence/orcshot
+sudo apt update
+sudo apt install orcshot
+```
+
+ソースからビルドする方法については [メインの README](https://github.com/artificialorctelligence/orcshot#installing) を参照してください。
+
 ## スクリーンショットの撮影
 
 Orcshot は、トレイアイコンのメニューまたはグローバルキーボードショートカットからキャプチャします。ショートカットは「設定」→「全般」→「ホットキーを設定」で変更でき、Orcshot を初めて起動したときに自動で設定するか尋ねられます（ショートカットを自動で設定してくれるのは Cinnamon だけです。他のデスクトップ環境では、それぞれのキーボード設定で手動で割り当てる必要があります）。

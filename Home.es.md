@@ -4,6 +4,18 @@
 
 Bienvenido al wiki de Orcshot: material de referencia complementario enlazado desde el propio diálogo de Ayuda de la aplicación (menú Editar → Ayuda).
 
+## Instalación
+
+**Desde el PPA** (Ubuntu 24.04 LTS, Ubuntu 26.04 LTS, y distribuciones basadas en Ubuntu como Linux Mint):
+
+```
+sudo add-apt-repository ppa:artificialorctelligence/orcshot
+sudo apt update
+sudo apt install orcshot
+```
+
+Consulte el [README principal](https://github.com/artificialorctelligence/orcshot#installing) si prefiere compilarlo desde el código fuente.
+
 ## Hacer una captura de pantalla
 
 Orcshot captura desde el menú del icono de la bandeja o mediante atajos de teclado globales, configurables en Preferencias → General → Configurar atajos de teclado y ofrecidos automáticamente la primera vez que ejecuta Orcshot (Cinnamon es el único que configura los atajos por usted; en los demás escritorios tendrá que asignarlos manualmente en la configuración de teclado del propio escritorio).
